@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaTrade AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:20px 0}
+header h1{color:#2589ff;font-size:29px}
+header p{color:#9eafc5}
+.container{max-width:650px;margin:auto}
+.card{
+ background:#10243d;border:1px solid #203c5d;
+ border-radius:15px;padding:20px;margin:16px 0;
+}
+h2{font-size:18px;color:#72b5ff}
+.signal{
+ font-size:35px;font-weight:bold;
+ color:#ffc34d;text-align:center;padding:15px;
+}
+.status{text-align:center;color:#ffc34d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{
+ background:#091a30;padding:15px;border-radius:10px;
+}
+.stat small{color:#91a6c0}
+.stat h3{margin-bottom:0}
+button{
+ background:#1677ed;color:white;border:0;
+ border-radius:9px;padding:13px;width:100%;
+ font-size:16px;margin-top:10px;
+}
+footer{text-align:center;color:#8498b1;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🤖 NexaTrade AI</h1>
+<p>Smart Trading Signal Dashboard</p>
+</header>
+
+<div class="card">
+<h2>Market Information</h2>
+<div class="grid">
+<div class="stat">
+<small>Currency Pair</small>
+<h3>EUR/USD</h3>
+</div>
+<div class="stat">
+<small>Signal Duration</small>
+<h3>3 Minutes</h3>
+</div>
+<div class="stat">
+<small>Indicator</small>
+<h3>EMA 9 / 20</h3>
+</div>
+<div class="stat">
+<small>Trading Mode</small>
+<h3>DEMO</h3>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Current Trading Signal</h2>
+<div class="signal">WAIT</div>
+<p class="status">Waiting for clearer market conditions...</p>
+</div>
+
+<div class="card">
+<h2>Indicator Information</h2>
+<div class="grid">
+<div class="stat">
+<small>EMA 9</small>
+<h3>Waiting</h3>
+</div>
+<div class="stat">
+<small>EMA 20</small>
+<h3>Waiting</h3>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Bot Connection</h2>
+<p>Website status: Online</p>
+<p>Python trading bot: Not connected yet</p>
+<p>Telegram: @NexaTradeSignals_GH_Bot</p>
+</div>
+
+<div class="card">
+<h2>Risk Reminder</h2>
+<p>These are learning signals, not guaranteed trading results. Always check the market before making a decision.</p>
+</div>
+
+<footer>
+NexaTrade AI © 2026 | AI Trading Signals
+</footer>
+</div>
+</body>
+</html>
