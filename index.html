@@ -4,105 +4,687 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090b">
 <title>NexaTrade AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#071426;color:white;
- font-family:Arial,sans-serif;padding:20px;
+:root {
+  --bg: #10090b;
+  --panel: #1b1014;
+  --panel2: #241419;
+  --red: #e52b45;
+  --red2: #a9142c;
+  --text: #ffffff;
+  --muted: #a99ba0;
+  --green: #24c987;
+  --border: #39232b;
 }
-header{text-align:center;padding:20px 0}
-header h1{color:#2589ff;font-size:29px}
-header p{color:#9eafc5}
-.container{max-width:650px;margin:auto}
-.card{
- background:#10243d;border:1px solid #203c5d;
- border-radius:15px;padding:20px;margin:16px 0;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-h2{font-size:18px;color:#72b5ff}
-.signal{
- font-size:35px;font-weight:bold;
- color:#ffc34d;text-align:center;padding:15px;
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
 }
-.status{text-align:center;color:#ffc34d}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{
- background:#091a30;padding:15px;border-radius:10px;
+
+button, select {
+  font: inherit;
 }
-.stat small{color:#91a6c0}
-.stat h3{margin-bottom:0}
-button{
- background:#1677ed;color:white;border:0;
- border-radius:9px;padding:13px;width:100%;
- font-size:16px;margin-top:10px;
+
+button {
+  cursor: pointer;
 }
-footer{text-align:center;color:#8498b1;font-size:12px;padding:20px}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(16,9,11,.96);
+  z-index: 10;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.brand span {
+  color: var(--red);
+}
+
+.status {
+  font-size: 11px;
+  color: var(--green);
+  border: 1px solid #1d7957;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+main {
+  padding: 20px 15px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p, .muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 19px;
+  margin: 8px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: var(--panel2);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.stat strong {
+  font-size: 18px;
+}
+
+.red {
+  color: var(--red);
+}
+
+.green {
+  color: var(--green);
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-weight: 700;
+  width: 100%;
+  color: white;
+  background: linear-gradient(110deg, var(--red2), var(--red));
+  margin-top: 12px;
+}
+
+.btn.secondary {
+  background: #302027;
+  border: 1px solid var(--border);
+}
+
+.btn:active {
+  transform: scale(.99);
+}
+
+.platform {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 17px 12px;
+  text-align: center;
+  min-height: 105px;
+}
+
+.platform strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.platform small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.platform.selected {
+  border: 1px solid var(--red);
+  background: #2a131a;
+}
+
+.platform-icon {
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 14px 0 7px;
+}
+
+select {
+  width: 100%;
+  background: #120d10;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  outline: none;
+}
+
+.signal-box {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.signal-value {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.waiting {
+  color: #f2bd59;
+}
+
+.notice {
+  background: #241b12;
+  border: 1px solid #69502a;
+  color: #f0ca82;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row + .row {
+  margin-top: 15px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #170e12;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 58px;
+}
+
+.nav-btn span {
+  font-size: 19px;
+}
+
+.nav-btn.active {
+  color: var(--red);
+}
+
+.history-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.history-item:last-child {
+  border: 0;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+@media (min-width: 700px) {
+  main {
+    padding: 30px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .platform-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bottom-nav {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1100px;
+    width: 100%;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
+<div class="app">
+
 <header>
-<h1>🤖 NexaTrade AI</h1>
-<p>Smart Trading Signal Dashboard</p>
+  <div class="brand">NEXA<span>TRADE</span> AI</div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
-<div class="card">
-<h2>Market Information</h2>
-<div class="grid">
-<div class="stat">
-<small>Currency Pair</small>
-<h3>EUR/USD</h3>
-</div>
-<div class="stat">
-<small>Signal Duration</small>
-<h3>3 Minutes</h3>
-</div>
-<div class="stat">
-<small>Indicator</small>
-<h3>EMA 9 / 20</h3>
-</div>
-<div class="stat">
-<small>Trading Mode</small>
-<h3>DEMO</h3>
-</div>
-</div>
-</div>
+<main>
 
-<div class="card">
-<h2>Current Trading Signal</h2>
-<div class="signal">WAIT</div>
-<p class="status">Waiting for clearer market conditions...</p>
-</div>
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="welcome">
+    <h1>Welcome to NexaTrade AI</h1>
+    <p>Your trading dashboard. Choose a platform and view your trading setup.</p>
+  </div>
 
-<div class="card">
-<h2>Indicator Information</h2>
-<div class="grid">
-<div class="stat">
-<small>EMA 9</small>
-<h3>Waiting</h3>
-</div>
-<div class="stat">
-<small>EMA 20</small>
-<h3>Waiting</h3>
-</div>
-</div>
-</div>
+  <div class="card">
+    <div class="row">
+      <h3>Trading platform</h3>
+      <span class="red" id="dashboardPlatform">Not selected</span>
+    </div>
+    <p class="muted">Your selected platform is saved on this device.</p>
+    <button class="btn" onclick="showPage('platforms')">Choose Platform</button>
+  </div>
 
-<div class="card">
-<h2>Bot Connection</h2>
-<p>Website status: Online</p>
-<p>Python trading bot: Not connected yet</p>
-<p>Telegram: @NexaTradeSignals_GH_Bot</p>
-</div>
+  <div class="grid">
+    <div class="stat">
+      <small>Trading mode</small>
+      <strong id="dashboardMode">Demo</strong>
+    </div>
+    <div class="stat">
+      <small>Signal duration</small>
+      <strong>3 Minutes</strong>
+    </div>
+    <div class="stat">
+      <small>Main indicator</small>
+      <strong>EMA 9 / 20</strong>
+    </div>
+    <div class="stat">
+      <small>Signal status</small>
+      <strong class="waiting">Waiting</strong>
+    </div>
+  </div>
 
-<div class="card">
-<h2>Risk Reminder</h2>
-<p>These are learning signals, not guaranteed trading results. Always check the market before making a decision.</p>
-</div>
+  <div class="card" style="margin-top:16px">
+    <h3>Quick access</h3>
+    <button class="btn" onclick="showPage('signals')">Open Signal Centre</button>
+    <button class="btn secondary" onclick="showPage('settings')">Trading Settings</button>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="page" id="platforms">
+  <h2 class="section-title">Choose Trading Platform</h2>
+  <p class="muted" style="margin-bottom:17px">
+    Select the platform you want to use with NexaTrade AI.
+  </p>
+
+  <div class="grid platform-grid">
+    <button class="platform" id="platform-pocket"
+      onclick="selectPlatform('Pocket Option')">
+      <div class="platform-icon">📈</div>
+      <strong>Pocket Option</strong>
+      <small>Options trading</small>
+    </button>
+
+    <button class="platform" id="platform-quotex"
+      onclick="selectPlatform('Quotex')">
+      <div class="platform-icon">📊</div>
+      <strong>Quotex</strong>
+      <small>Options trading</small>
+    </button>
+
+    <button class="platform" id="platform-mt5"
+      onclick="selectPlatform('MetaTrader 5')">
+      <div class="platform-icon">💹</div>
+      <strong>MetaTrader 5</strong>
+      <small>Forex and CFD trading</small>
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Selected platform</h3>
+    <p id="selectedPlatformText" class="muted">No platform selected.</p>
+    <button class="btn" onclick="showPage('connection')">Continue</button>
+  </div>
+</section>
+
+<!-- CONNECTION -->
+<section class="page" id="connection">
+  <h2 class="section-title">Platform Connection</h2>
+
+  <div class="card">
+    <h3 id="connectionPlatform">No platform selected</h3>
+    <p class="muted">
+      Open your selected trading platform using its official website.
+      Sign in directly on the platform, not inside this website.
+    </p>
+    <button class="btn" onclick="connectPlatform()">Open Trading Platform</button>
+    <button class="btn secondary" onclick="showPage('signals')">Continue to Signals</button>
+  </div>
+
+  <div class="notice">
+    Security notice: NexaTrade AI will not ask you to enter your broker
+    password here. A real account connection requires an authorised
+    integration supported by your trading platform.
+  </div>
+</section>
+
+<!-- SIGNALS -->
+<section class="page" id="signals">
+  <h2 class="section-title">AI Signal Centre</h2>
+
+  <div class="card">
+    <label for="market">Select Market</label>
+    <select id="market">
+      <option>EUR/USD</option>
+      <option>GBP/USD</option>
+      <option>USD/JPY</option>
+      <option>EUR/JPY</option>
+      <option>BTC/USD</option>
+      <option>Gold</option>
+      <option>Silver</option>
+    </select>
+
+    <label for="signalMode">Trading Mode</label>
+    <select id="signalMode" onchange="saveMode()">
+      <option value="Demo">Demo</option>
+      <option value="Real">Real</option>
+    </select>
+  </div>
+
+  <div class="card signal-box">
+    <p class="muted">LATEST SIGNAL STATUS</p>
+    <div class="signal-value waiting" id="signalValue">WAITING</div>
+    <p class="muted" id="signalMarket">Market: EUR/USD</p>
+    <p class="muted">Indicator: EMA 9 / EMA 20</p>
+    <p class="muted">Duration: 3 Minutes</p>
+    <p class="muted" style="margin-top:12px">
+      Live market data has not been connected.
+    </p>
+  </div>
+
+  <div class="notice">
+    No BUY or SELL signal is being generated yet. A verified market-data
+    feed and signal calculation service must be connected before live
+    signals can be displayed.
+  </div>
+
+  <button class="btn secondary" onclick="refreshMarket()">Update Market Selection</button>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+  <h2 class="section-title">Signal History</h2>
+
+  <div class="card">
+    <h3>Recent activity</h3>
+    <div id="historyList">
+      <p class="muted">No signals recorded yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <h2 class="section-title">Settings</h2>
+
+  <div class="card">
+    <h3>Trading preferences</h3>
+
+    <label for="defaultMode">Default trading mode</label>
+    <select id="defaultMode" onchange="saveDefaultMode()">
+      <option value="Demo">Demo</option>
+      <option value="Real">Real</option>
+    </select>
+
+    <label for="defaultPlatform">Selected platform</label>
+    <select id="defaultPlatform" onchange="changeDefaultPlatform()">
+      <option value="">Choose platform</option>
+      <option value="Pocket Option">Pocket Option</option>
+      <option value="Quotex">Quotex</option>
+      <option value="MetaTrader 5">MetaTrader 5</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>About NexaTrade AI</h3>
+    <p class="muted">
+      NexaTrade AI is a trading dashboard designed to organise your
+      platform preferences, market selection and trading signals.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Reset preferences</h3>
+    <p class="muted">Clear your saved platform and mode from this device.</p>
+    <button class="btn secondary" onclick="resetSettings()">Reset Settings</button>
+  </div>
+</section>
+
+</main>
 
 <footer>
-NexaTrade AI © 2026 | AI Trading Signals
+  NexaTrade AI © 2026. Trading involves risk.
 </footer>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">
+    <span>⌂</span>Home
+  </button>
+  <button class="nav-btn" data-page="platforms" onclick="showPage('platforms')">
+    <span>▣</span>Platforms
+  </button>
+  <button class="nav-btn" data-page="signals" onclick="showPage('signals')">
+    <span>↗</span>Signals
+  </button>
+  <button class="nav-btn" data-page="history" onclick="showPage('history')">
+    <span>◷</span>History
+  </button>
+  <button class="nav-btn" data-page="settings" onclick="showPage('settings')">
+    <span>⚙</span>Settings
+  </button>
+</nav>
+
 </div>
+
+<script>
+const platformLinks = {
+  "Pocket Option": "https://pocketoption.com/",
+  "Quotex": "https://quotex.com/en/demo-trade",
+  "MetaTrader 5": "https://www.metatrader5.com/"
+};
+
+let selectedPlatform = localStorage.getItem("nexaPlatform") || "";
+let selectedMode = localStorage.getItem("nexaMode") || "Demo";
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  updateDisplay();
+}
+
+function selectPlatform(platform) {
+  selectedPlatform = platform;
+  localStorage.setItem("nexaPlatform", platform);
+  updateDisplay();
+}
+
+function updateDisplay() {
+  document.getElementById("dashboardPlatform").textContent =
+    selectedPlatform || "Not selected";
+
+  document.getElementById("selectedPlatformText").textContent =
+    selectedPlatform || "No platform selected.";
+
+  document.getElementById("connectionPlatform").textContent =
+    selectedPlatform || "No platform selected";
+
+  document.getElementById("dashboardMode").textContent = selectedMode;
+
+  document.getElementById("signalMode").value = selectedMode;
+  document.getElementById("defaultMode").value = selectedMode;
+  document.getElementById("defaultPlatform").value = selectedPlatform;
+
+  document.querySelectorAll(".platform").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  const platformIds = {
+    "Pocket Option": "platform-pocket",
+    "Quotex": "platform-quotex",
+    "MetaTrader 5": "platform-mt5"
+  };
+
+  if (platformIds[selectedPlatform]) {
+    document.getElementById(platformIds[selectedPlatform])
+      .classList.add("selected");
+  }
+
+  document.getElementById("signalMarket").textContent =
+    "Market: " + document.getElementById("market").value;
+}
+
+function saveMode() {
+  selectedMode = document.getElementById("signalMode").value;
+  localStorage.setItem("nexaMode", selectedMode);
+  updateDisplay();
+}
+
+function saveDefaultMode() {
+  selectedMode = document.getElementById("defaultMode").value;
+  localStorage.setItem("nexaMode", selectedMode);
+  updateDisplay();
+}
+
+function changeDefaultPlatform() {
+  selectedPlatform = document.getElementById("defaultPlatform").value;
+  localStorage.setItem("nexaPlatform", selectedPlatform);
+  updateDisplay();
+}
+
+function connectPlatform() {
+  if (!selectedPlatform) {
+    alert("Please choose a trading platform first.");
+    showPage("platforms");
+    return;
+  }
+
+  const link = platformLinks[selectedPlatform];
+
+  if (link) {
+    window.open(link, "_blank", "noopener,noreferrer");
+  }
+}
+
+function refreshMarket() {
+  document.getElementById("signalMarket").textContent =
+    "Market: " + document.getElementById("market").value;
+
+  alert("Market selection updated. Live market data is not connected yet.");
+}
+
+function resetSettings() {
+  const confirmReset = confirm(
+    "Are you sure you want to reset your saved preferences?"
+  );
+
+  if (!confirmReset) return;
+
+  localStorage.removeItem("nexaPlatform");
+  localStorage.removeItem("nexaMode");
+
+  selectedPlatform = "";
+  selectedMode = "Demo";
+
+  updateDisplay();
+  alert("Your saved preferences have been reset.");
+}
+
+document.getElementById("market").addEventListener("change", refreshMarket);
+
+updateDisplay();
+</script>
+
 </body>
 </html>
